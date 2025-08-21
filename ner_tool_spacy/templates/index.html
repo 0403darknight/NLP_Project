@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Named Entity Recognition Tool</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Named Entity Recognition</h1>
+        <form method="post">
+            <textarea name="text" placeholder="Enter text here..." rows="8" cols="80">{{ text }}</textarea><br>
+            <button type="submit">Analyze</button>
+        </form>
+
+        {% if entities %}
+            <h2>Extracted Entities:</h2>
+            <ul>
+                {% for ent, label in entities %}
+                    <li><strong>{{ ent }}</strong> — <em>{{ label }}</em></li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+</body>
+</html>
